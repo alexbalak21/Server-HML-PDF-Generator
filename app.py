@@ -1,18 +1,18 @@
 import os
 import sys
-from flask import Flask, Response
+from flask import Flask, Response, url_for
 from weasyprint import HTML
 
-# 1. Force the current app directory into the system path
 sys.path.insert(0, os.path.dirname(__file__))
 
 app = Flask(__name__)
 
 @app.route("/")
 def hello_world():
-    return """
+    pdf_url = url_for("test_pdf")
+    return f"""
     <h1>Hello from Flask App</h1>
-    <p><a href="/test-pdf">Click here to generate and download a test PDF</a></p>
+    <p><a href="{pdf_url}">Click here to generate and download a test PDF</a></p>
     """
 
 @app.route("/test-pdf")
@@ -75,7 +75,6 @@ def test_pdf():
     </html>
     """
     
-    # Render HTML string directly to PDF bytes in memory
     pdf_bytes = HTML(string=html_content).write_pdf()
     
     return Response(
